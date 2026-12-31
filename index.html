@@ -1,642 +1,141 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kianna Felix — Industrial Design</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,600;1,700&family=Raleway:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiki Kreates | portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,800;1,9..144,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --carbon:#211E1A;
-    --cream:#F6F1D1;
-    --tan:#DEB986;
-    --cyan:#488D99;
-    --sea:#5E8C61;
-    --line: rgba(33,30,26,0.15);
-    --line-soft: rgba(33,30,26,0.08);
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--cream);
-    color:var(--carbon);
-    font-family:'Raleway', sans-serif;
-    overflow-x:hidden;
-  }
-  ::selection{background:var(--cyan); color:var(--cream);}
-  a{color:inherit; text-decoration:none;}
-  img{max-width:100%; display:block;}
-
-  h1,h2,h3{font-family:'Playfair Display', serif; margin:0;}
-
-  /* eyebrow / ellipse mark */
-  .eyebrow{
-    position:relative;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    font-family:'Raleway', sans-serif;
-    font-weight:700;
-    letter-spacing:0.16em;
-    text-transform:uppercase;
-    font-size:12px;
-    padding:6px 12px;
-  }
-  .eyebrow::after{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:var(--mark, var(--cyan));
-    opacity:0.4;
-    border-radius:6px;
-    z-index:-1;
-  }
-
-  header{
-    position:fixed; top:0; left:0; right:0; z-index:100;
-    display:flex; justify-content:space-between; align-items:center;
-    padding:24px 5vw;
-    background:rgba(246,241,209,0.88);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line-soft);
-  }
-  .brand{
-    font-family:'Playfair Display', serif;
-    font-weight:700;
-    font-style:italic;
-    font-size:22px;
-    letter-spacing:0.01em;
-    color:var(--carbon);
-  }
-  .brand span{color:var(--cyan);}
-  nav ul{
-    display:flex; gap:34px; list-style:none; margin:0; padding:0; align-items:center;
-  }
-  nav a{
-    font-size:12.5px;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    font-weight:600;
-    padding-bottom:4px;
-    border-bottom:1px solid transparent;
-    transition:border-color .25s, color .25s;
-  }
-  nav a:hover{border-color:var(--cyan); color:var(--cyan);}
-  .nav-cta{
-    background:var(--carbon); color:var(--cream) !important;
-    padding:9px 18px; border-radius:3px;
-    font-weight:700 !important;
-    transition:opacity .25s;
-  }
-  .nav-cta:hover{border-color:transparent !important; color:var(--cream) !important; opacity:0.85;}
-
-  /* ===== HERO — horizontal masthead ===== */
-  .hero{
-    padding:150px 5vw 70px;
-    border-bottom:1px solid var(--line);
-  }
-  .hero-row{
-    display:flex; justify-content:space-between; align-items:center;
-    margin-bottom:18px;
-  }
-  .hero-sub-label{
-    font-size:13px; color:rgba(33,30,26,0.6); margin-top:6px; font-weight:400;
-  }
-  .hero-index{
-    font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
-    color:rgba(33,30,26,0.5); font-weight:600;
-  }
-  .hero-title{
-    font-weight:800;
-    font-size:clamp(56px, 13vw, 170px);
-    line-height:0.9;
-    letter-spacing:-0.01em;
-    white-space:nowrap;
-    text-align:center;
-  }
-  @media (max-width:760px){ .hero-title{white-space:normal;} }
-
-  .tagline-band{
-    display:flex; align-items:center; gap:26px;
-    margin:34px 0 40px;
-  }
-  .tagline-rule{ flex:1; height:1px; background:var(--carbon); opacity:0.7; }
-  .tagline-text{
-    font-family:'Playfair Display', serif;
-    font-style:italic;
-    font-weight:700;
-    font-size:clamp(20px, 4.4vw, 58px);
-    white-space:nowrap;
-    color:var(--carbon);
-    position:relative;
-  }
-  .tagline-text::before{
-    content:"";
-    position:absolute;
-    left:-4%; right:-4%; bottom:4%;
-    height:44%;
-    background:var(--cyan);
-    opacity:0.28;
-    border-radius:8px;
-    z-index:-1;
-  }
-
-  .hero-desc-row{
-    display:grid;
-    grid-template-columns:150px 1fr auto;
-    gap:36px;
-    align-items:center;
-    border-top:1px solid var(--line);
-    padding-top:26px;
-  }
-  .hero-desc-label{
-    font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
-    font-weight:700; color:var(--cyan);
-  }
-  .hero-desc{
-    font-size:17px;
-    font-weight:400;
-    line-height:1.65;
-    color:rgba(33,30,26,0.85);
-    max-width:640px;
-    margin:0;
-  }
-  .scroll-cue{
-    font-size:12.5px; letter-spacing:0.12em; text-transform:uppercase;
-    font-weight:700; color:var(--carbon);
-    border-bottom:2px solid var(--sea);
-    padding-bottom:4px;
-    white-space:nowrap;
-    transition:color .25s, border-color .25s;
-  }
-  .scroll-cue:hover{ color:var(--cyan); border-color:var(--cyan); }
-  @media (max-width:760px){
-    .hero-desc-row{grid-template-columns:1fr; gap:14px;}
-  }
-
-  section{padding:110px 5vw; position:relative;}
-  .section-head{
-    display:flex; justify-content:space-between; align-items:flex-end;
-    margin-bottom:56px; flex-wrap:wrap; gap:20px;
-    border-bottom:1px solid var(--line);
-    padding-bottom:22px;
-  }
-  .section-head h2{
-    font-weight:700;
-    font-size:clamp(34px,5vw,58px);
-    margin-top:10px;
-  }
-  .section-head p{
-    max-width:340px;
-    font-size:14.5px;
-    color:rgba(33,30,26,0.65);
-    font-weight:400;
-    line-height:1.6;
-    margin:0;
-  }
-
-  /* ===== FOLDERS ===== */
-  .folders{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
-    gap:44px;
-  }
-  .folder{ cursor:pointer; }
-  .folder-eyebrow-row{
-    display:flex; align-items:center; gap:10px;
-    margin-bottom:14px;
-  }
-
-  .folder-icon{
-    position:relative;
-    aspect-ratio:16/10.5;
-    border-radius:14px;
-    padding:9%;
-    background:var(--accent, var(--cyan));
-    transition:transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s cubic-bezier(.22,1,.36,1);
-    box-shadow:0 14px 30px rgba(33,30,26,0.18);
-  }
-  .folder-pocket{
-    position:absolute;
-    top:9%; left:11%; right:11%; bottom:16%;
-    border-radius:6px;
-    overflow:hidden;
-    transform:rotate(-2deg);
-    box-shadow:0 8px 20px rgba(33,30,26,0.3);
-    transition:transform .5s cubic-bezier(.22,1,.36,1);
-  }
-  .folder-pocket img{
-    width:100%; height:100%; object-fit:cover;
-  }
-  .folder-flap{
-    position:absolute;
-    left:-2%; right:-2%; bottom:-4%;
-    height:44%;
-    background:var(--cream);
-    clip-path:polygon(0% 34%, 100% 0%, 100% 100%, 0% 100%);
-    border-radius:0 0 12px 12px;
-    box-shadow:0 -6px 14px rgba(33,30,26,0.12);
-    transition:transform .5s cubic-bezier(.22,1,.36,1);
-  }
-  .folder:hover .folder-icon{ transform:translateY(-6px); box-shadow:0 24px 46px rgba(33,30,26,0.24); }
-  .folder:hover .folder-pocket{ transform:rotate(0deg) translateY(-4%) scale(1.04); }
-  .folder:hover .folder-flap{ transform:translateY(-4%); }
-
-  .folder-info{ margin-top:20px; }
-  .folder-info h3{
-    font-size:24px; font-weight:700; margin-bottom:6px;
-  }
-  .folder-info .tag{
-    font-size:13px; color:rgba(33,30,26,0.6); font-weight:400;
-  }
-
-  .detail{
-    display:none;
-    margin-top:64px;
-    border-top:1px solid var(--line);
-    padding-top:56px;
-  }
-  .detail.active{display:block; animation:fadeIn .5s ease;}
-  @keyframes fadeIn{ from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:translateY(0);} }
-  .detail-grid{
-    display:grid; grid-template-columns: 1fr 1.1fr; gap:60px; align-items:start;
-  }
-  @media (max-width:900px){ .detail-grid{grid-template-columns:1fr;} }
-  .detail img{width:100%; border-radius:8px; box-shadow:0 20px 50px rgba(33,30,26,0.22);}
-  .detail h3{
-    font-size:clamp(30px,4vw,44px);
-    color:var(--cyan);
-    margin:0 0 6px;
-  }
-  .detail .meta{
-    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
-    font-weight:700;
-    color:rgba(33,30,26,0.5); margin-bottom:22px;
-  }
-  .detail p{font-size:15.5px; line-height:1.75; font-weight:400; color:rgba(33,30,26,0.82); margin-bottom:16px;}
-  .close-detail{
-    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
-    font-weight:700;
-    color:var(--carbon); cursor:pointer; display:inline-block; margin-top:24px;
-    border-bottom:1px solid var(--carbon); padding-bottom:3px;
-    transition:color .2s, border-color .2s;
-  }
-  .close-detail:hover{ color:var(--cyan); border-color:var(--cyan); }
-
-  .book-toggle{
-    font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
-    font-weight:700;
-    color:var(--cream);
-    background:var(--carbon);
-    display:inline-flex; align-items:center; gap:8px;
-    padding:11px 20px; border-radius:3px;
-    cursor:pointer; border:none; margin-right:14px; margin-top:6px;
-    transition:opacity .2s;
-  }
-  .book-toggle:hover{opacity:0.85;}
-  .book-open-link{
-    font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
-    font-weight:700;
-    color:var(--cyan);
-    border-bottom:1px solid var(--cyan);
-    padding-bottom:3px;
-  }
-  .book-embed{
-    display:none;
-    margin-top:36px;
-    grid-column:1 / -1;
-  }
-  .book-embed.active{display:block;}
-  .book-embed iframe{
-    width:100%; height:820px;
-    border:1px solid var(--line);
-    border-radius:8px;
-    background:var(--cream);
-  }
-  .book-embed-label{
-    font-size:12px; letter-spacing:0.16em; text-transform:uppercase;
-    font-weight:700;
-    color:rgba(33,30,26,0.55); margin-bottom:14px;
-  }
-
-  /* ===== ABOUT ===== */
-  .about{
-    background:var(--carbon);
-    color:var(--cream);
-  }
-  .about-grid{
-    display:grid;
-    grid-template-columns: 1fr 340px;
-    gap:60px;
-    align-items:center;
-  }
-  @media (max-width:850px){
-    .about-grid{
-      grid-template-columns: 1fr;
-    }
-  }
-  .about-content{
-    text-align:left;
-  }
-  .about-photo{
-    width:100%;
-    display:flex;
-    justify-content:center;
-  }
-  .about-photo img{
-    width:100%;
-    max-width:340px;
-    height:auto;
-    border-radius:8px;
-    box-shadow:0 16px 36px rgba(0,0,0,0.3);
-  }
-  .about p{font-size:18px; line-height:1.8; font-weight:400; color:rgba(246,241,209,0.9); margin-top:16px; margin-bottom:18px;}
-  .about-mark{
-    font-family:'Playfair Display', serif;
-    font-style:italic;
-    font-weight:700;
-    font-size:clamp(20px,4.5vw,64px);
-    line-height:1;
-    white-space:nowrap;
-    color:transparent;
-    -webkit-text-stroke:1.4px var(--tan);
-    margin-top:30px;
-    position:relative;
-    text-align:left;
-  }
-
-  /* ===== CONTACT ===== */
-  .contact{
-    text-align:left;
-    padding-bottom:80px;
-  }
-  .contact-links{
-    display:flex; gap:44px; flex-wrap:wrap; margin-top:40px;
-  }
-  .contact-links a{
-    font-size:15px; letter-spacing:0.06em; text-transform:uppercase;
-    font-weight:700;
-    padding-bottom:6px;
-    border-bottom:2px solid var(--sea);
-    color:var(--carbon);
-    transition:color .25s, border-color .25s;
-  }
-  .contact-links a:hover{color:var(--cyan); border-color:var(--cyan);}
-  footer{
-    text-align:center; padding:26px 5vw;
-    font-size:12px; color:rgba(246,241,209,0.55);
-    letter-spacing:0.1em;
-    background:var(--carbon);
-  }
+:root{--blue:#235789;--red:#960200;--ink:#020202;--gold:#E4B363;--cream:#EADAA2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:15px/1.7 'DM Mono',monospace}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:18px 5vw;position:sticky;top:0;background:var(--cream);z-index:5;border-bottom:1.5px solid var(--ink)}
+nav{display:flex;gap:26px;flex-wrap:wrap}
+nav a,nav button{font:inherit;color:inherit;background:none;border:0;text-decoration:none;cursor:pointer}
+.menu{position:relative}
+.menu div{position:absolute;top:100%;right:0;display:grid;min-width:210px;padding:10px 0;background:var(--ink);color:var(--cream);opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s}
+.menu:hover div,.menu:focus-within div{opacity:1;visibility:visible;transform:none}
+.menu div a{padding:6px 18px}
+.menu div a:hover{background:var(--red)}
+.logo{font:italic 500 26px 'Fraunces',serif;color:var(--red);text-decoration:none}
+.page{display:none;padding:7vh 5vw 12vh;min-height:85vh}
+.page.active{display:block;animation:fade .6s}
+h1,h2{font-family:'Fraunces',serif;font-weight:800;line-height:.9;letter-spacing:-.04em}
+#home{text-align:center;overflow:hidden}
+h1{font-size:clamp(64px,18vw,290px);margin-top:14vh;color:var(--red);text-shadow:.04em .04em 0 var(--gold)}
+h1 span{display:block;animation:rise 1s both}
+h1 span:nth-child(2){color:transparent;-webkit-text-stroke:2px var(--red);font-style:italic;animation-delay:.15s}
+h1 span:nth-child(3){color:var(--blue);animation-delay:.3s}
+.slogan{margin-top:6vh;font-size:clamp(18px,2.5vw,28px);display:inline-block;overflow:hidden;white-space:nowrap;border-right:3px solid var(--red);animation:type 1.6s steps(12) .8s both,blink .9s step-end infinite}
+.stacked{position:relative;font-size:clamp(46px,9vw,130px);color:var(--red);margin-bottom:8vh}
+.stacked::before{content:attr(data-text);position:absolute;left:.07em;top:.09em;color:transparent;-webkit-text-stroke:1.5px var(--blue);pointer-events:none}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:6vw;align-items:start}
+.about p{font:400 clamp(18px,1.7vw,23px)/1.6 'Fraunces',serif;margin-bottom:24px}
+.portrait{width:100%;border-radius:999px 999px 0 0;box-shadow:16px 16px 0 var(--blue)}
+h3{font:800 34px 'Fraunces',serif;margin:8vh 0 24px;scroll-margin-top:100px}
+.tools{display:flex;flex-wrap:wrap;gap:18px}
+.tools img{width:64px;height:64px;object-fit:contain;transition:.3s}
+.tools img:hover{transform:translateY(-10px) rotate(-6deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:56px 34px}
+.cert,.folder{border:0;background:none;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.cert img{width:100%;border:1.5px solid var(--ink)}
+.pocket{display:block;position:relative;aspect-ratio:1;background:var(--folder_color);border-radius:6px 22px 18px 18px;margin-top:22px;margin-bottom:16px}
+.pocket::before{content:"";position:absolute;top:-21px;left:0;width:42%;height:22px;background:var(--folder_color);border-radius:14px 14px 0 0}
+.pocket img{position:absolute;left:9%;top:8%;width:82%;height:68%;object-fit:cover;border-radius:8px;transform:rotate(-2deg);transition:.45s}
+.flap{position:absolute;inset:0;background:#f5ecc9;clip-path:polygon(0 68%,100% 55%,100% 100%,0 100%);border-radius:0 0 18px 18px;box-shadow:inset 0 0 0 1px #0002;transition:.45s}
+.folder:hover img,.folder:focus-visible img{transform:translateY(-34px) rotate(2deg)}
+.folder:hover .flap,.folder:focus-visible .flap{clip-path:polygon(0 76%,100% 66%,100% 100%,0 100%)}
+.folder strong{display:block;font:800 30px 'Fraunces',serif}
+.folder small{display:block;font-size:13px}
+.reveal{opacity:0;translate:0 40px;transition:opacity .7s,translate .7s}
+.reveal.shown{opacity:1;translate:none}
+.links a{display:block;color:var(--blue);font-size:20px;margin-bottom:10px;width:max-content;max-width:100%}
+dialog{margin:auto;width:min(1300px,95vw);max-width:95vw;height:92vh;border:0;background:#f5f1d6;color:var(--ink);padding:24px 4vw}
+dialog::backdrop{background:#000c}
+dialog img{width:100%;max-height:none;display:block;margin-top:18px}
+dialog button{font:inherit;background:var(--ink);color:var(--cream);border:0;border-radius:4px;padding:10px 22px;cursor:pointer;text-transform:uppercase;letter-spacing:.1em}
+.close{position:sticky;top:0;float:right;z-index:2}
+.detail{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:32px 0 56px;align-items:start}
+.detail img{margin:0;border-radius:12px;box-shadow:0 20px 50px #0003}
+.detail p{margin-bottom:16px;white-space:pre-line}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+#viewer_title{font:800 clamp(36px,5vw,64px) 'Fraunces',serif;color:var(--blue)}
+.actions{display:flex;flex-wrap:wrap;gap:24px;align-items:center;text-transform:uppercase}
+.actions a{color:var(--blue)}
+@media(max-width:760px){.detail{grid-template-columns:1fr}}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(80px)}}
+@keyframes type{from{width:0}to{width:12.5ch}}
+@keyframes blink{50%{border-color:transparent}}
+@media(max-width:760px){.about{grid-template-columns:1fr}.portrait{max-width:340px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<svg style="display:none">
-  <symbol id="folder-shape" viewBox="0 0 1101.74 961.05">
-    <path fill="#dac8ae" d="M324.28,229.15c14.76,2.1,189.86-4.21,197.62,2.94,7.07,3.16,11.28,7.87,13.19,10.3,14.08,12.92,28.15,25.83,42.23,38.75,3.08,4.59,17.38,9.51,22.11,8.2,68.39.17,136.78.33,205.17.5,2.01.18,8.14.98,13.46,5.94,3.97,3.7,5.55,7.92,6.17,9.96v379.34c-2.27,9.78-16.45,19.6-25.59,18.39-158.11,0-316.22,0-474.33,0-7.76-.32-21.19-9.95-19.96-22.99,0-142.29,0-284.57,0-426.86-.07-1.85-.14-9.18,5.23-15.87,5.52-6.87,12.95-8.3,14.73-8.59Z"/>
-  </symbol>
-  <symbol id="folder-flap-shape" viewBox="0 0 1101.74 961.05">
-    <path fill="#fcecd4" d="M403.33,399.95c-8.7.49-17.82,4.68-23.2,12.24-2.33,3.27-3.83,6.97-5,10.66-22.36,79.11-44.29,158.31-66.53,237.46-4.71,15.01-8.72,29.35,5.55,40.7,4.18,3.14,9.31,4.4,14.75,4.72,153.05.95,306.19.89,459.24,1.51,9.14.1,17.9.99,25.5-4.73,4.1-2.85,6.98-7.44,8.37-11.79,29.03-99.81,57.42-199.88,86.13-299.8,1.06-4.02,1.9-7.96,1.71-12.02-.38-11.75-10.65-22.9-22.68-23.86-3.75-.48-7.61-.42-11.41-.39-51.52.6-102-2-153.49.55-5.24.29-10.35,1.3-15.16,3.44-21.19,10.83-40.02,22.89-60.71,33.98-4.14,2.01-7.99,5.02-12.25,5.56-63.48.47-165.87,1.4-230.73,1.77h-.09Z"/>
-  </symbol>
-</svg>
-
 <header>
-  <div class="brand">KIKI<span>·</span>KREATES</div>
-  <nav>
-    <ul>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a class="nav-cta" href="Kianna_Felix_Resume.pdf" target="_blank">Resume</a></li>
-    </ul>
-  </nav>
+<a class="logo" href="#home">Kiki Kreates</a>
+<nav>
+<div class="menu"><button>selected work ▾</button><div><a href="#graphic">graphic design</a><a href="#industrial">industrial design</a><a href="#digital">digital design</a><a href="#research">design research</a><a href="#art">visual art</a></div></div>
+<div class="menu"><a href="#about">about me ▾</a><div><a href="#certs">certs</a><a href="#contact">contact</a></div></div>
+<a href="assets/kianna_felix_resume.pdf" download>resume ↓</a>
+</nav>
 </header>
-
-<section class="hero">
-  <div class="hero-row">
-    <div>
-      <span class="eyebrow" style="--mark:var(--tan)">Kianna Felix</span>
-      <div class="hero-sub-label">Industrial Design — Georgia Tech</div>
-    </div>
-    <div class="hero-index">Portfolio — 2026</div>
-  </div>
-
-  <h1 class="hero-title">PORTFOLIO</h1>
-
-  <div class="tagline-band">
-    <span class="tagline-rule"></span>
-    <span class="tagline-text">do good work</span>
-    <span class="tagline-rule"></span>
-  </div>
-
-  <div class="hero-desc-row">
-    <div class="hero-desc-label">Statement</div>
-    <p class="hero-desc">Designing objects and spaces with empathy, curiosity, and intentionality. Driven by hands-on problem solving, thoughtful details, and elevating everyday experiences.</p>
-    <a class="scroll-cue" href="#work">Explore work →</a>
-  </div>
+<main>
+<section class="page" id="home"><h1><span>portfolio</span></h1><p class="slogan">do good work</p></section>
+<section class="page" id="about">
+<h2 class="stacked" data-text="about me">about me</h2>
+<div class="about"><div>
+<p>Hi! I’m Kianna, aka Kiki, an Industrial Design major at Georgia Tech with a minor in sociology. My work centers on human-centered design, where I craft thoughtful products and experiences that make people feel as though someone truly thought of them.</p>
+<p>Driven by a sociological lens, I care deeply about designing for people and communities that are too often overlooked or treated as an afterthought. Through intentionality and empathy, I aim to create work that makes people feel seen rather than barely considered. Ultimately, I want my work to stand for something greater than myself and do real good.</p>
+<h3>tools</h3><div class="tools"><img src="assets/illustrator.webp" alt="illustrator" title="illustrator"><img src="assets/photoshop.webp" alt="photoshop" title="photoshop"><img src="assets/indesign.webp" alt="indesign" title="indesign"><img src="assets/animate.webp" alt="animate" title="animate"><img src="assets/figma.webp" alt="figma" title="figma"><img src="assets/fusion.webp" alt="fusion" title="fusion"><img src="assets/autocad.webp" alt="autocad" title="autocad"><img src="assets/inventor.webp" alt="inventor" title="inventor"><img src="assets/keyshot.webp" alt="keyshot" title="keyshot"></div>
+</div><img class="portrait" src="assets/headshot.webp" alt="Kianna Felix"></div>
+<h3 id="certs">certifications</h3><div class="grid"><button class="cert reveal" onclick="open_images(['assets/cert0_1.webp'],'Certificate')"><img loading="lazy" src="assets/cert0_1.webp" alt="certificate 1"></button><button class="cert reveal" onclick="open_images(['assets/cert1_1.webp'],'Certificate')"><img loading="lazy" src="assets/cert1_1.webp" alt="certificate 2"></button><button class="cert reveal" onclick="open_images(['assets/cert2_1.webp'],'Certificate')"><img loading="lazy" src="assets/cert2_1.webp" alt="certificate 3"></button><button class="cert reveal" onclick="open_images(['assets/cert3_1.webp'],'Certificate')"><img loading="lazy" src="assets/cert3_1.webp" alt="certificate 4"></button><button class="cert reveal" onclick="open_images(['assets/cert4_1.webp'],'Certificate')"><img loading="lazy" src="assets/cert4_1.webp" alt="certificate 5"></button><button class="cert reveal" onclick="open_images(['assets/cert5_1.webp'],'Certificate')"><img loading="lazy" src="assets/cert5_1.webp" alt="certificate 6"></button><button class="cert reveal" onclick="open_images(['assets/cert6_1.webp'],'Certificate')"><img loading="lazy" src="assets/cert6_1.webp" alt="certificate 7"></button><button class="cert reveal" onclick="open_images(['assets/cert7_1.webp'],'Certificate')"><img loading="lazy" src="assets/cert7_1.webp" alt="certificate 8"></button><button class="cert reveal" onclick="open_images(['assets/cert8_1.webp'],'Certificate')"><img loading="lazy" src="assets/cert8_1.webp" alt="certificate 9"></button></div>
+<h3 id="contact">contact me</h3><div class="links"><a href="mailto:kikikreates.co@gmail.com">kikikreates.co@gmail.com</a><a href="https://linkedin.com/in/kianna-felix" target="_blank" rel="noopener">linkedin.com/in/kianna-felix</a><a href="assets/kianna_felix_resume.pdf" download>download resume</a></div>
 </section>
-
-<section id="work">
-  <div class="section-head">
-    <div>
-      <h2>Selected Work</h2>
-    </div>
-    <p>A look at four projects and the thinking behind them.</p>
-  </div>
-
-  <div class="folders">
-    <div class="folder" onclick="showDetail('pairs')">
-      <div class="folder-eyebrow-row">
-        <span class="eyebrow" style="--mark:var(--cyan)">01 · Product Design</span>
-      </div>
-      <div class="folder-icon" style="--accent:var(--cyan)">
-        <div class="folder-pocket"><img src="img/pairs.png" alt="Pairs"></div>
-        <div class="folder-flap"></div>
-      </div>
-      <div class="folder-info">
-        <h3>Pairs</h3>
-        <div class="tag">Pop Art hair oil & conditioner system</div>
-      </div>
-    </div>
-
-    <div class="folder" onclick="showDetail('shoe')">
-      <div class="folder-eyebrow-row">
-        <span class="eyebrow" style="--mark:var(--sea)">02 · Footwear</span>
-      </div>
-      <div class="folder-icon" style="--accent:var(--sea)">
-        <div class="folder-pocket"><img src="img/shoe.jpg" alt="Klouds"></div>
-        <div class="folder-flap"></div>
-      </div>
-      <div class="folder-info">
-        <h3>Klouds</h3>
-        <div class="tag">A felted slipper built for comfort</div>
-      </div>
-    </div>
-
-    <div class="folder" onclick="showDetail('stool')">
-      <div class="folder-eyebrow-row">
-        <span class="eyebrow" style="--mark:var(--tan)">03 · Furniture</span>
-      </div>
-      <div class="folder-icon" style="--accent:var(--tan)">
-        <div class="folder-pocket"><img src="img/stool.jpg" alt="Loop stepstool"></div>
-        <div class="folder-flap"></div>
-      </div>
-      <div class="folder-info">
-        <h3>Loop</h3>
-        <div class="tag">A portable stepstool for dorm life</div>
-      </div>
-    </div>
-
-    <div class="folder" onclick="showDetail('pattern')">
-      <div class="folder-eyebrow-row">
-        <span class="eyebrow" style="--mark:#ed3185">04 · Pattern & Textile</span>
-      </div>
-      <div class="folder-icon" style="--accent:#ed3185">
-        <div class="folder-pocket"><img src="img/pattern.jpg" alt="Wonderwhorld pattern collection"></div>
-        <div class="folder-flap"></div>
-      </div>
-      <div class="folder-info">
-        <h3>Wonderwhorld</h3>
-        <div class="tag">A Slinky-inspired pattern collection for neurodivergent kids</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="detail" id="detail-pairs">
-    <div class="detail-grid">
-      <img src="img/pairs.png" alt="Pairs final product">
-      <div>
-        <div class="meta">2025, Georgia Tech ID</div>
-        <h3>Pairs</h3>
-        <p>A hair oil and leave-in conditioner system built around the language of Pop Art: bold color, strong shapes, and energetic form. The smaller rounded form holds the hair oil, and the taller dominant form holds the leave-in conditioner, with an inverse color story on the interior faces of each.</p>
-        <p>Built from hand-shaped and sanded foam, spackled smooth, then painted and fitted with carved cork inserts. The piece pushed me to slow down and be intentional with finish work. I sanded to 600 grit, then 800, to get the surfaces clean enough for a bold two-tone paint job to actually read well.</p>
-        <div>
-          <button class="book-toggle" onclick="toggleBook('pairs')">View full process book</button>
-          <a class="book-open-link" href="https://drive.google.com/file/d/16ytwVZ192X7omdzAUgLwGkSfk8D5Z17I/view?usp=drive_link" target="_blank">Open in new tab ↗</a>
-        </div>
-      </div>
-      <div class="book-embed" id="book-pairs">
-        <div class="book-embed-label">Scroll through the Pairs process book</div>
-        <iframe src="https://drive.google.com/file/d/16ytwVZ192X7omdzAUgLwGkSfk8D5Z17I/preview" allow="autoplay"></iframe>
-      </div>
-    </div>
-    <span class="close-detail" onclick="closeDetail('pairs')">Close ×</span>
-  </div>
-
-  <div class="detail" id="detail-shoe">
-    <div class="detail-grid">
-      <img src="img/shoe.jpg" alt="Klouds final slipper">
-      <div>
-        <div class="meta">Georgia Tech ID, Footwear</div>
-        <h3>Klouds</h3>
-        <p>A slipper designed entirely around one feeling: sinking your foot into complete warmth. After market research into slippers and slip-ons, I moved through anthropometric measurements, foam sole studies, and multiple felting techniques to land on a seamless, plush upper with a gradation of warm browns.</p>
-        <p>Construction used needle-felted wool encased in bleached and conditioned craft felt, backstitched and felted over so the seams disappear, with a laser-cut, hand-sanded cork sole shaped from stacked layers.</p>
-        <div>
-          <button class="book-toggle" onclick="toggleBook('shoe')">View full process book</button>
-          <a class="book-open-link" href="https://drive.google.com/file/d/1ny0Boxj0DYAfseXvr4Q6E1kJ6_to46s4/view?usp=drive_link" target="_blank">Open in new tab ↗</a>
-        </div>
-      </div>
-      <div class="book-embed" id="book-shoe">
-        <div class="book-embed-label">Scroll through the Klouds process book</div>
-        <iframe src="https://drive.google.com/file/d/1ny0Boxj0DYAfseXvr4Q6E1kJ6_to46s4/preview" allow="autoplay"></iframe>
-      </div>
-    </div>
-    <span class="close-detail" onclick="closeDetail('shoe')">Close ×</span>
-  </div>
-
-  <div class="detail" id="detail-stool">
-    <div class="detail-grid">
-      <img src="img/stool.jpg" alt="Loop final stepstool">
-      <div>
-        <div class="meta">Georgia Tech ID, with Aarohan Mehta & Marissa Metzger</div>
-        <h3>Loop</h3>
-        <p>A portable support platform designed for dorm living, combining dynamic layout and comfort to elevate everyday college life. Loop sits at the intersection of a utilitarian stepstool and an aesthetic seating object. It's sized for two 8 inch steps, with a 2 inch offset stagger built in for a natural climb.</p>
-        <p>The team moved through quarter scale models, ribbed and angled iterations, and finish testing before landing on an Early American stain for its warmth against the plywood grain, with rounded corners to keep the form inviting rather than stiff.</p>
-        <div>
-          <button class="book-toggle" onclick="toggleBook('stool')">View full process book</button>
-          <a class="book-open-link" href="https://drive.google.com/file/d/1PDqmVkAxDeMYtbA0g0YYfpUBnLimnHTc/view?usp=drive_link" target="_blank">Open in new tab ↗</a>
-        </div>
-      </div>
-      <div class="book-embed" id="book-stool">
-        <div class="book-embed-label">Scroll through the Loop process book</div>
-        <iframe src="https://drive.google.com/file/d/1PDqmVkAxDeMYtbA0g0YYfpUBnLimnHTc/preview" allow="autoplay"></iframe>
-      </div>
-    </div>
-    <span class="close-detail" onclick="closeDetail('stool')">Close ×</span>
-  </div>
-
-  <div class="detail" id="detail-pattern">
-    <div class="detail-grid">
-      <img src="img/pattern.jpg" alt="Wonderwhorld pattern collection swatches">
-      <div>
-        <div class="meta">Sociology informed ID project</div>
-        <h3>Wonderwhorld</h3>
-        <p>Designed for every child, built for every room. This project takes the Slinky as its source, drawing on its history, its sensory qualities, and its visual language of continuous, repeating curves to build a pattern collection centered on neurodivergent children.</p>
-        <p>What began as a focused brief around ADHD expanded into a 12 colorway system, from muted sage and khaki for sensory sensitive kids to a warm multicolor pastel version for energetic, sensory seeking ones. The final abstracted butterfly form went through six concept directions and multiple rounds of refinement before landing on soft, grounded shapes with a striped texture that nods to the coil itself.</p>
-        <div>
-          <button class="book-toggle" onclick="toggleBook('pattern')">View full process book</button>
-          <a class="book-open-link" href="https://drive.google.com/file/d/1YWThU8MIp0IBlOErh9OhV_Jure0IuhzS/view?usp=drive_link" target="_blank">Open in new tab ↗</a>
-        </div>
-      </div>
-      <div class="book-embed" id="book-pattern">
-        <div class="book-embed-label">Scroll through the Wonderwhorld process book</div>
-        <iframe src="https://drive.google.com/file/d/1YWThU8MIp0IBlOErh9OhV_Jure0IuhzS/preview" allow="autoplay"></iframe>
-      </div>
-    </div>
-    <span class="close-detail" onclick="closeDetail('pattern')">Close ×</span>
-  </div>
-</section>
-
-<section class="about" id="about">
-  <div class="about-grid">
-    <div class="about-content">
-      <span class="eyebrow" style="--mark:var(--tan)">About</span>
-      <p>Kianna Felix is an Industrial Design student at Georgia Tech with a focus on human-centered design, drawn especially to the spaces where creative expression, empathy, and material culture intersect.</p>
-      <p>Her work is shaped by a deep curiosity about how objects carry meaning for people, and a commitment to designing with, not just for, whoever needs it most.</p>
-      <div class="about-mark">do good work</div>
-    </div>
-    <div class="about-photo">
-      <img src="img/kiki.png" alt="Kianna Felix">
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="section-head" style="border-bottom:none; margin-bottom:0;">
-    <div>
-      <span class="eyebrow" style="--mark:var(--cyan)">Reach</span>
-      <h2>Let's Connect</h2>
-    </div>
-    <p>Reach out for collaborations, opportunities, or just to talk design.</p>
-  </div>
-  <div class="contact-links">
-    <a href="mailto:kiannaf2007@gmail.com">Email</a>
-    <a href="https://www.linkedin.com/in/kianna-felix" target="_blank">LinkedIn</a>
-    <a href="Kianna_Felix_Resume.pdf" target="_blank">Resume ↓</a>
-  </div>
-</section>
-
-<footer>Kianna Felix <span style="color:var(--cyan)">·</span> Portfolio © 2026</footer>
-
+<section class="page" id="graphic"><h2 class="stacked reveal" data-text="graphic design">graphic design</h2><div class="grid"><button class="folder reveal" style="--folder_color:#235789" onclick="open_project(0)"><span class="pocket"><img loading="lazy" src="assets/pattern_44.webp" alt=""><span class="flap"></span></span><strong>Pattern Process Book</strong><small>How I built a pattern from an object, with processing needs of kids with ADHD in mind.</small></button><button class="folder reveal" style="--folder_color:#960200" onclick="open_project(1)"><span class="pocket"><img loading="lazy" src="assets/slinky.webp" alt=""><span class="flap"></span></span><strong>Slinky Poster</strong><small>An informational poster that shows a Slinky without ever drawing one literally.</small></button><button class="folder reveal" style="--folder_color:#E4B363" onclick="open_project(2)"><span class="pocket"><img loading="lazy" src="assets/gibbs_1.webp" alt=""><span class="flap"></span></span><strong>Freddie Gibbs Poster</strong><small>An unofficial custom concert poster.</small></button></div></section><section class="page" id="industrial"><h2 class="stacked reveal" data-text="industrial design">industrial design</h2><div class="grid"><button class="folder reveal" style="--folder_color:#235789" onclick="open_project(3)"><span class="pocket"><img loading="lazy" src="assets/loop_1.webp" alt=""><span class="flap"></span></span><strong>Loop</strong><small>A multifunctional stool built for the comfort of a dorm room.</small></button><button class="folder reveal" style="--folder_color:#960200" onclick="open_project(4)"><span class="pocket"><img loading="lazy" src="assets/ember_8.webp" alt=""><span class="flap"></span></span><strong>Ember</strong><small>An outdoor light that invites conversation with the ambiance of a flame.</small></button><button class="folder reveal" style="--folder_color:#E4B363" onclick="open_project(5)"><span class="pocket"><img loading="lazy" src="assets/room_7.webp" alt=""><span class="flap"></span></span><strong>Read the Room</strong><small>A game system where young children learn empathy with their peers.</small></button><button class="folder reveal" style="--folder_color:#235789" onclick="open_project(6)"><span class="pocket"><img loading="lazy" src="assets/klouds_cover.webp" alt=""><span class="flap"></span></span><strong>Klouds</strong><small>A slipper designed for everyday comfort and fashion through textiles and pattern making.</small></button></div></section><section class="page" id="digital"><h2 class="stacked reveal" data-text="digital design">digital design</h2><div class="grid"><button class="folder reveal" style="--folder_color:#960200" onclick="open_project(7)"><span class="pocket"><img loading="lazy" src="assets/perfume_3.webp" alt=""><span class="flap"></span></span><strong>Perfume Bottle</strong><small>Digital modeling with rendering in KeyShot.</small></button><button class="folder reveal" style="--folder_color:#E4B363" onclick="open_project(8)"><span class="pocket"><img loading="lazy" src="assets/razor_3.webp" alt=""><span class="flap"></span></span><strong>Handheld Razor</strong><small>Digital modeling with rendering in KeyShot.</small></button></div></section><section class="page" id="research"><h2 class="stacked reveal" data-text="design research">design research</h2><div class="grid"><button class="folder reveal" style="--folder_color:#235789" onclick="open_project(9)"><span class="pocket"><img loading="lazy" src="assets/toybox_1.webp" alt=""><span class="flap"></span></span><strong>Beyond the Toy Box</strong><small>A UCDM project on wellbeing, connected to SDGs 3 and 10.</small></button><button class="folder reveal" style="--folder_color:#960200" onclick="open_project(10)"><span class="pocket"><img loading="lazy" src="assets/studio_1.webp" alt=""><span class="flap"></span></span><strong>Studio Culture</strong><small>A UCDM survey analysis on studio culture and student wellbeing.</small></button></div></section><section class="page" id="art"><h2 class="stacked reveal" data-text="visual art">visual art</h2><div class="grid"><button class="folder reveal" style="--folder_color:#E4B363" onclick="open_project(11)"><span class="pocket"><img loading="lazy" src="assets/toa.webp" alt=""><span class="flap"></span></span><strong>Toa</strong><small>A painting made for Taste of Africa, the African Student Association's annual showcase celebrating Black culture and history.</small></button></div></section>
+</main>
+<dialog id="viewer"><button class="close" onclick="viewer.close()">close</button>
+<div class="detail"><img id="detail_cover" alt=""><div><p class="eyebrow" id="detail_eyebrow"></p><h4 id="viewer_title"></h4><p id="detail_story"></p><p id="detail_brief_block"><b>The brief.</b> <span id="detail_brief"></span></p><div class="actions"><button id="detail_view" onclick="viewer_pages.scrollIntoView({behavior:'smooth'})">view full process book</button><a id="detail_link" target="_blank" rel="noopener">open in new tab ↗</a></div></div></div>
+<div id="viewer_pages"></div></dialog>
 <script>
-function showDetail(id){
-  document.querySelectorAll('.detail').forEach(d=>d.classList.remove('active'));
-  const el = document.getElementById('detail-'+id);
-  el.classList.add('active');
-  el.scrollIntoView({behavior:'smooth', block:'nearest'});
+const project_list = [{"title": "Pattern Process Book", "blurb": "How I built a pattern from an object, with processing needs of kids with ADHD in mind.", "pages": ["assets/pattern_1.webp", "assets/pattern_2.webp", "assets/pattern_3.webp", "assets/pattern_4.webp", "assets/pattern_5.webp", "assets/pattern_6.webp", "assets/pattern_7.webp", "assets/pattern_8.webp", "assets/pattern_9.webp", "assets/pattern_10.webp", "assets/pattern_11.webp", "assets/pattern_12.webp", "assets/pattern_13.webp", "assets/pattern_14.webp", "assets/pattern_15.webp", "assets/pattern_16.webp", "assets/pattern_17.webp", "assets/pattern_18.webp", "assets/pattern_19.webp", "assets/pattern_20.webp", "assets/pattern_21.webp", "assets/pattern_22.webp", "assets/pattern_23.webp", "assets/pattern_24.webp", "assets/pattern_25.webp", "assets/pattern_26.webp", "assets/pattern_27.webp", "assets/pattern_28.webp", "assets/pattern_29.webp", "assets/pattern_30.webp", "assets/pattern_31.webp", "assets/pattern_32.webp", "assets/pattern_33.webp", "assets/pattern_34.webp", "assets/pattern_35.webp", "assets/pattern_36.webp", "assets/pattern_37.webp", "assets/pattern_38.webp", "assets/pattern_39.webp", "assets/pattern_40.webp", "assets/pattern_41.webp", "assets/pattern_42.webp", "assets/pattern_43.webp", "assets/pattern_44.webp", "assets/pattern_45.webp", "assets/pattern_46.webp", "assets/pattern_47.webp", "assets/pattern_48.webp", "assets/pattern_49.webp", "assets/pattern_50.webp", "assets/pattern_51.webp", "assets/pattern_52.webp", "assets/pattern_53.webp", "assets/pattern_54.webp", "assets/pattern_55.webp", "assets/pattern_56.webp", "assets/pattern_57.webp", "assets/pattern_58.webp"], "cover": "assets/pattern_44.webp", "eyebrow": "Graphic Design, Pattern", "link": "assets/pattern.pdf", "brief": "Create a pattern based on an object. I chose the Slinky and designed for the processing needs of kids with ADHD.", "story": "How I built a pattern from an object, with processing needs of kids with ADHD in mind."}, {"title": "Slinky Poster", "blurb": "An informational poster that shows a Slinky without ever drawing one literally.", "pages": ["assets/slinky.webp"], "cover": "assets/slinky.webp", "eyebrow": "Graphic Design, Poster", "link": "assets/slinky.webp", "brief": "Make an informational poster that visually represents a Slinky without depicting the literal object.", "story": "An informational poster that shows a Slinky without ever drawing one literally."}, {"title": "Freddie Gibbs Poster", "blurb": "An unofficial custom concert poster.", "pages": ["assets/gibbs_1.webp"], "cover": "assets/gibbs_1.webp", "eyebrow": "Graphic Design, Poster", "link": "assets/gibbs.pdf", "brief": "Design an unofficial custom poster for a Freddie Gibbs concert.", "story": "An unofficial custom concert poster."}, {"title": "Loop", "blurb": "A multifunctional stool built for the comfort of a dorm room.", "pages": ["assets/loop_1.webp", "assets/loop_2.webp", "assets/loop_3.webp", "assets/loop_4.webp", "assets/loop_5.webp", "assets/loop_6.webp", "assets/loop_7.webp", "assets/loop_8.webp", "assets/loop_9.webp", "assets/loop_10.webp", "assets/loop_11.webp", "assets/loop_12.webp", "assets/loop_13.webp", "assets/loop_14.webp", "assets/loop_15.webp", "assets/loop_16.webp", "assets/loop_17.webp", "assets/loop_18.webp", "assets/loop_19.webp"], "cover": "assets/loop_1.webp", "eyebrow": "Georgia Tech ID, Furniture", "link": "assets/loop.pdf", "brief": "Design a space-efficient solution that lets university students combine comfortable seating with functional elevation. Created with Aarohan Mehta and Marissa Metzger.", "story": "A multifunctional stool built for the comfort of a dorm room."}, {"title": "Ember", "blurb": "An outdoor light that invites conversation with the ambiance of a flame.", "pages": ["assets/ember_1.webp", "assets/ember_2.webp", "assets/ember_3.webp", "assets/ember_4.webp", "assets/ember_5.webp", "assets/ember_6.webp", "assets/ember_7.webp", "assets/ember_8.webp"], "cover": "assets/ember_8.webp", "eyebrow": "Georgia Tech ID, Lighting", "link": "assets/ember.pdf", "brief": "Design an outdoor table lamp that recreates the ambiance of a campfire without an open flame.", "story": "An outdoor light that invites conversation with the ambiance of a flame."}, {"title": "Read the Room", "blurb": "A game system where young children learn empathy with their peers.", "pages": ["assets/room_1.webp", "assets/room_2.webp", "assets/room_3.webp", "assets/room_4.webp", "assets/room_5.webp", "assets/room_6.webp", "assets/room_7.webp", "assets/room_8.webp", "assets/room_9.webp"], "cover": "assets/room_7.webp", "eyebrow": "Georgia Tech ID, Toy Design", "link": "assets/room.pdf", "brief": "Design a classroom social-emotional toy for seven-year-olds that helps them recognize how others feel.", "story": "A game system where young children learn empathy with their peers."}, {"title": "Klouds", "blurb": "A slipper designed for everyday comfort and fashion through textiles and pattern making.", "pages": ["assets/klouds_1.webp", "assets/klouds_2.webp", "assets/klouds_3.webp", "assets/klouds_4.webp", "assets/klouds_5.webp", "assets/klouds_6.webp", "assets/klouds_7.webp", "assets/klouds_8.webp", "assets/klouds_9.webp", "assets/klouds_10.webp", "assets/klouds_11.webp", "assets/klouds_12.webp", "assets/klouds_13.webp", "assets/klouds_14.webp", "assets/klouds_15.webp", "assets/klouds_16.webp", "assets/klouds_17.webp", "assets/klouds_18.webp", "assets/klouds_19.webp", "assets/klouds_20.webp", "assets/klouds_21.webp", "assets/klouds_22.webp"], "cover": "assets/klouds_cover.webp", "eyebrow": "Georgia Tech ID, Footwear", "link": "assets/klouds.pdf", "brief": "Design a slipper for everyday comfort and fashion using textiles and pattern making.", "story": "A slipper designed entirely around one feeling: sinking your foot into complete warmth. After market research into slippers and slip-ons, I moved through anthropometric measurements, foam sole studies, and multiple felting techniques to land on a seamless, plush upper with a gradation of warm browns.\n\nConstruction used needle-felted wool encased in bleached and conditioned craft felt, backstitched and felted over so the seams disappear, with a laser-cut, hand-sanded cork sole shaped from stacked layers."}, {"title": "Perfume Bottle", "blurb": "Digital modeling with rendering in KeyShot.", "pages": ["assets/perfume_1.webp", "assets/perfume_2.webp", "assets/perfume_3.webp", "assets/perfume_4.webp", "assets/perfume_5.webp", "assets/perfume_6.webp", "assets/perfume_7.webp", "assets/perfume_8.webp"], "cover": "assets/perfume_3.webp", "eyebrow": "Digital Design, 3D Modeling", "link": "assets/perfume.pdf", "brief": "Model a perfume bottle digitally and render it in KeyShot.", "story": "Digital modeling with rendering in KeyShot."}, {"title": "Handheld Razor", "blurb": "Digital modeling with rendering in KeyShot.", "pages": ["assets/razor_1.webp", "assets/razor_2.webp", "assets/razor_3.webp", "assets/razor_4.webp", "assets/razor_5.webp", "assets/razor_6.webp", "assets/razor_7.webp"], "cover": "assets/razor_3.webp", "eyebrow": "Digital Design, 3D Modeling", "link": "assets/razor.pdf", "brief": "Model a handheld razor digitally and render it in KeyShot.", "story": "Digital modeling with rendering in KeyShot."}, {"title": "Beyond the Toy Box", "blurb": "A UCDM project on wellbeing, connected to SDGs 3 and 10.", "pages": ["assets/toybox_1.webp", "assets/toybox_2.webp", "assets/toybox_3.webp", "assets/toybox_4.webp", "assets/toybox_5.webp", "assets/toybox_6.webp", "assets/toybox_7.webp", "assets/toybox_8.webp", "assets/toybox_9.webp", "assets/toybox_10.webp", "assets/toybox_11.webp", "assets/toybox_12.webp", "assets/toybox_13.webp", "assets/toybox_14.webp", "assets/toybox_15.webp", "assets/toybox_16.webp"], "cover": "assets/toybox_1.webp", "eyebrow": "Design Research, Interviews", "link": "assets/toybox.pdf", "brief": "Explore how play shapes the social development of elementary-aged children and find design opportunities for toys that build social skills. Created with Brooklyn Wright and Zoe Woods.", "story": "A UCDM project on wellbeing, connected to SDGs 3 and 10."}, {"title": "Studio Culture", "blurb": "A UCDM survey analysis on studio culture and student wellbeing.", "pages": ["assets/studio_1.webp", "assets/studio_2.webp", "assets/studio_3.webp", "assets/studio_4.webp", "assets/studio_5.webp", "assets/studio_6.webp", "assets/studio_7.webp", "assets/studio_8.webp", "assets/studio_9.webp", "assets/studio_10.webp", "assets/studio_11.webp", "assets/studio_12.webp", "assets/studio_13.webp", "assets/studio_14.webp", "assets/studio_15.webp", "assets/studio_16.webp", "assets/studio_17.webp", "assets/studio_18.webp"], "cover": "assets/studio_1.webp", "eyebrow": "Design Research, Survey", "link": "assets/studio.pdf", "brief": "Examine how studio culture affects the well-being of students in the Georgia Tech College of Design, using a group survey.", "story": "A UCDM survey analysis on studio culture and student wellbeing."}, {"title": "Toa", "blurb": "A painting made for Taste of Africa, the African Student Association's annual showcase celebrating Black culture and history.", "pages": ["assets/toa.webp", "assets/toa_action.webp"], "cover": "assets/toa.webp", "eyebrow": "Visual Art, Painting", "link": "assets/toa.jpeg", "brief": "Create a painting for Taste of Africa that celebrates Black culture and history.", "story": "A painting made for Taste of Africa, the African Student Association's annual showcase celebrating Black culture and history."}];
+const viewer = document.getElementById("viewer");
+function open_images(image_paths, title_text) {
+  open_viewer({title: title_text, pages: image_paths, cover: image_paths[0], eyebrow: "certification", story: "", brief: "", link: image_paths[0]});
 }
-function closeDetail(id){
-  document.getElementById('detail-'+id).classList.remove('active');
+function open_project(project_index) {
+  open_viewer(project_list[project_index]);
 }
-function toggleBook(id){
-  const el = document.getElementById('book-'+id);
-  el.classList.toggle('active');
+function open_viewer(item) {
+  const is_certificate = item.eyebrow === "certification";
+  document.getElementById("viewer_title").textContent = item.title;
+  document.getElementById("detail_eyebrow").textContent = item.eyebrow;
+  document.getElementById("detail_story").textContent = item.story;
+  document.getElementById("detail_brief").textContent = item.brief;
+  document.getElementById("detail_brief_block").hidden = is_certificate;
+  document.getElementById("detail_view").textContent = item.link.endsWith(".pdf") ? "view full process book" : "view the work";
+  document.getElementById("detail_cover").src = item.cover;
+  document.getElementById("detail_link").href = item.link;
+  document.querySelector(".detail").style.display = is_certificate ? "none" : "";
+  document.getElementById("viewer_pages").innerHTML = item.pages.map(image_path => `<img loading="lazy" src="${image_path}" alt="${item.title}">`).join("");
+  viewer.showModal();
+  viewer.scrollTop = 0;
 }
+function show_page() {
+  const target_id = location.hash.slice(1) || "home";
+  const target_element = document.getElementById(target_id) || document.getElementById("home");
+  const active_page = target_element.closest(".page");
+  document.querySelectorAll(".page").forEach(page => page.classList.toggle("active", page === active_page));
+  if (target_element === active_page) window.scrollTo(0, 0);
+  else target_element.scrollIntoView();
+  document.activeElement.blur();
+}
+const reveal_observer = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (entry.isIntersecting) entry.target.classList.add("shown");
+}));
+document.querySelectorAll(".reveal").forEach(element => reveal_observer.observe(element));
+window.addEventListener("hashchange", show_page);
+show_page();
 </script>
-
 </body>
 </html>
